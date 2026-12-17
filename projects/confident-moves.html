@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confident Moves AI coach · Son Vu Le</title>
+<meta name="description" content="A theory-grounded, HIPAA-compliant AI physical activity coaching chatbot for adults receiving obesity care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Son Vu Le</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#about">About</a>
+      <a class="pill" href="../assets/cv.pdf">CV</a>
+    </nav>
+  </header>
+</div>
+
+<main class="wrap narrow">
+  <div class="project-hero">
+    <a class="back" href="../index.html#work">← All projects</a>
+    <p class="label accent" style="margin-top: 28px">Research · in development</p>
+    <h1>Confident Moves: an AI physical activity coach</h1>
+    <p class="lede">A coaching chatbot that helps adults receiving obesity care build confidence to be more active, designed from behavior-change theory and built to handle health data safely.</p>
+    <div class="tags"><span class="tag">LLMs</span><span class="tag">Django</span><span class="tag">React</span><span class="tag">AWS</span><span class="tag">HIPAA</span></div>
+  </div>
+
+  <div class="prose">
+    <div class="facts">
+      <div class="fact"><div class="k">My role</div><div class="v">Software developer</div></div>
+      <div class="fact"><div class="k">Lab</div><div class="v">PAL Lab, Iowa State</div></div>
+      <div class="fact"><div class="k">Status</div><div class="v">[CURRENT STATUS]</div></div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <span class="num">01</span>
+    <h2>The problem</h2>
+    <p>Physical activity is central to obesity care, but support usually ends when the clinic visit does. Human health coaching works, but it's expensive and hard to reach. The question is whether an AI coach can offer some of that support between visits, safely and in a way that follows what we know about behavior change.</p>
+  </div>
+
+  <div class="prose">
+    <span class="num">02</span>
+    <h2>How it coaches</h2>
+    <ul>
+      <li><strong>Social cognitive theory:</strong> conversations aim to build self-efficacy through its four sources, such as recalling past successes.</li>
+      <li><strong>Motivational interviewing:</strong> open questions, affirmations, and reflections, so the person does most of the thinking about change.</li>
+      <li><strong>A structured session:</strong> each conversation reviews the last goal, works through barriers, and ends with a 0–10 confidence check.</li>
+      <li><strong>Safety rules:</strong> it stays within coaching and points people to their care team for anything medical.</li>
+    </ul>
+  </div>
+
+  <div class="prose">
+    <span class="num">03</span>
+    <h2>How it's built</h2>
+    <p>A Django and React web app, with the language model running on HIPAA-eligible cloud infrastructure under a business associate agreement. Coaching behavior comes from modular system-prompt components (identity, theory, coaching technique, session structure, safety), plus a reference library the model can look up during a conversation.</p>
+    <div class="fig">[Optional: an architecture diagram or a screenshot with no participant data]</div>
+  </div>
+
+  <div class="prose">
+    <span class="num">04</span>
+    <h2>Evaluation</h2>
+    <p>[What's been done or planned: expert safety and suitability testing, then a feasibility study. Keep it to what has been approved for public description.]</p>
+  </div>
+
+  <div class="prose">
+    <span class="num">05</span>
+    <h2>What I learned</h2>
+    <p>[Two or three sentences in your own words: what was hardest, what surprised you.]</p>
+    <p class="note">This project is part of a funded research grant led by Dr. Seungmin Lee. [PROTOCOL PAPER CITATION OR LINK, once published.]</p>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer style="border-top: 1px solid var(--line); padding-top: 28px">
+    <span>© 2026 Son Vu Le</span>
+    <a href="../index.html">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>

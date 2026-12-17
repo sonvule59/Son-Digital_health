@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistic regression vs. random forest for diabetes · Son Vu Le</title>
+<meta name="description" content="Comparing logistic regression and random forest for classifying diagnosed diabetes in NHANES 2017–2018 data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Son Vu Le</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#about">About</a>
+      <a class="pill" href="../assets/cv.pdf">CV</a>
+    </nav>
+  </header>
+</div>
+<main class="wrap narrow">
+  <div class="project-hero">
+    <a class="back" href="../index.html#work">← All projects</a>
+    <p class="label accent" style="margin-top: 28px">DH 5160 · Python · Week 10 primer activity</p>
+    <h1>Logistic regression vs. random forest for diabetes</h1>
+    <p class="lede">Comparing two classifiers on NHANES data, and why 93% accuracy can still mean a model misses nearly every case it was built to find.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">NHANES</span></div>
+  </div>
+  <div class="prose">
+    <span class="num">01</span>
+    <h2>Summary</h2>
+    <p>I downloaded four NHANES 2017–2018 files from the CDC (demographics, physical activity, body measures, diabetes), merged them by respondent ID, and trained logistic regression and random forest models to classify diagnosed diabetes from age, gender, education, BMI, and minutes of vigorous recreational activity.</p>
+    <div class="facts"><div class="fact"><div class="k">Adults after cleaning</div><div class="v">1,174</div></div><div class="fact"><div class="k">With diabetes</div><div class="v">78</div></div><div class="fact"><div class="k">Split</div><div class="v">80/20 train/test</div></div></div>
+  </div>
+  <div class="prose">
+    <span class="num">02</span>
+    <h2>Results</h2>
+    <ul class="findings"><li><strong>Logistic regression:</strong> accuracy 0.928, AUC 0.84.</li><li><strong>Random forest:</strong> accuracy 0.919, AUC 0.80.</li><li><strong>The catch:</strong> of 18 people with diabetes in the test set, logistic regression identified 1 and the random forest 0. With only about 7% of cases positive, high accuracy mostly reflects predicting "no diabetes" for everyone.</li><li><strong>Different top features:</strong> gender and education for logistic regression (by coefficient size, on unscaled variables), BMI and age for the random forest.</li></ul>
+    <figure><img src="../assets/img/w10-roc-logistic.jpg" alt="ROC curve of the logistic regression classifier, AUC 0.84" loading="lazy"><figcaption>ROC curve for logistic regression (AUC 0.84).</figcaption></figure>
+    <figure><img src="../assets/img/w10-rf-importance.jpg" alt="Bar chart of random forest feature importance with BMI and age highest" loading="lazy"><figcaption>Random forest feature importance: BMI and age carry the most weight.</figcaption></figure>
+    <pre class="code"><code>model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print(&quot;Accuracy:&quot;, accuracy_score(y_test, y_pred))
+print(confusion_matrix(y_test, y_pred))</code></pre>
+  </div>
+  <div class="prose">
+    <span class="num">03</span>
+    <h2>What I learned</h2>
+    <p>Accuracy alone is misleading on imbalanced health data. Next steps would be class weights or resampling, scaling predictors before comparing coefficients, and judging models on recall for the diabetes class.</p>
+  </div>
+  <div class="prose">
+    <span class="num">04</span>
+    <h2>Files and code</h2>
+    <div class="links"><a href="../assets/files/week10_compare_classification_models.ipynb"><span>Notebook (.ipynb)</span><span class="kind">Notebook</span></a><a href="[COLAB URL]"><span>[GOOGLE COLAB LINK]</span><span class="kind">Colab</span></a></div>
+  </div>
+</main>
+<div class="wrap">
+  <footer style="border-top: 1px solid var(--line); padding-top: 28px">
+    <span>© 2026 Son Vu Le</span>
+    <a href="../index.html">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>

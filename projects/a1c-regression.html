@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving a regression model of A1C · Son Vu Le</title>
+<meta name="description" content="Improving linear regression models of hemoglobin A1C with added predictors, feature engineering and variance inflation factors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Son Vu Le</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#about">About</a>
+      <a class="pill" href="../assets/cv.pdf">CV</a>
+    </nav>
+  </header>
+</div>
+<main class="wrap narrow">
+  <div class="project-hero">
+    <a class="back" href="../index.html#work">← All projects</a>
+    <p class="label accent" style="margin-top: 28px">DH 5160 · Python · Week 10 primer activity 2</p>
+    <h1>Improving a regression model of A1C</h1>
+    <p class="lede">Building up a linear model of hemoglobin A1C step by step, and finding out how quickly engineered features can create multicollinearity.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">statsmodels</span><span class="tag">Regression</span><span class="tag">NHANES</span></div>
+  </div>
+  <div class="prose">
+    <span class="num">01</span>
+    <h2>Summary</h2>
+    <p>Hemoglobin A1C is a key biomarker for diabetes. Starting from NHANES 2017–2018 data (demographics, physical activity, body measures, diabetes, and glycohemoglobin), I built a basic linear regression of A1C, then added socioeconomic status and an age × BMI interaction, then tried feature engineering: squared, log, and square-root terms, interactions, and age groups.</p>
+    <div class="facts"><div class="fact"><div class="k">Adults (real data)</div><div class="v">972</div></div><div class="fact"><div class="k">Outcome</div><div class="v">A1C (%)</div></div><div class="fact"><div class="k">Engineered model</div><div class="v">R² 0.69, MSE 0.17</div></div></div>
+  </div>
+  <div class="prose">
+    <span class="num">02</span>
+    <h2>From basic to engineered</h2>
+    <ul>
+      <li><strong>Basic model</strong> (age, gender, education, BMI, activity, diagnosed diabetes): predictions bunched together, a poor fit.</li>
+      <li><strong>Extended model:</strong> added income-to-poverty ratio (SES) and an age × BMI interaction.</li>
+      <li><strong>Feature-engineered model:</strong> fit on simulated NHANES-style data (500 records) with polynomial, log, square-root, interaction, centered, and grouped terms. R² 0.69 and MSE 0.17 on the test set.</li>
+    </ul>
+    <figure><img src="../assets/img/w10b-basic.jpg" alt="Scatter plot of predicted vs. actual A1C for the basic model" loading="lazy"><figcaption>Basic model on real NHANES data: predicted vs. actual A1C.</figcaption></figure>
+    <figure><img src="../assets/img/w10b-engineered.jpg" alt="Scatter plot of predicted vs. actual A1C for the feature-engineered model" loading="lazy"><figcaption>Feature-engineered model on simulated data: R² 0.69, MSE 0.17.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <span class="num">03</span>
+    <h2>The multicollinearity problem</h2>
+    <p>Variance inflation factors showed that the extra features mostly repeated each other: age and centered age were perfectly collinear, and BMI had a VIF above 25,000 alongside BMI squared and its square root. A better fit can hide unstable, uninterpretable coefficients.</p>
+    <figure><img src="../assets/img/w10b-vif.jpg" alt="Bar chart of variance inflation factors, dominated by age and centered age" loading="lazy"><figcaption>Variance inflation factors for the feature-engineered model.</figcaption></figure>
+    <p>[YOUR REVISED MODEL: which features you removed, and the R², MSE, AIC, and BIC compared with the original.]</p>
+  </div>
+  <div class="prose">
+    <span class="num">04</span>
+    <h2>Files and code</h2>
+    <div class="links"><a href="../assets/files/week10_improve_regression_models.ipynb"><span>Notebook (.ipynb)</span><span class="kind">Notebook</span></a></div>
+  </div>
+</main>
+<div class="wrap">
+  <footer style="border-top: 1px solid var(--line); padding-top: 28px">
+    <span>© 2026 Son Vu Le</span>
+    <a href="../index.html">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>

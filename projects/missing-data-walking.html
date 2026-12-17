@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing data and count models for walking days · Son Vu Le</title>
+<meta name="description" content="Missing-data imputation and Poisson, negative binomial and survey-weighted regression of walking days in NHANES 2017–2018.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Son Vu Le</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#about">About</a>
+      <a class="pill" href="../assets/cv.pdf">CV</a>
+    </nav>
+  </header>
+</div>
+<main class="wrap narrow">
+  <div class="project-hero">
+    <a class="back" href="../index.html#work">← All projects</a>
+    <p class="label accent" style="margin-top: 28px">DH 5160 · R · Week 12 primer activity</p>
+    <h1>Missing data and count models for walking days</h1>
+    <p class="lede">Handling missing NHANES data three ways, then modeling how many days adults walk or bike for transport, with and without the survey design.</p>
+    <div class="tags"><span class="tag">R</span><span class="tag">tidyverse</span><span class="tag">mice</span><span class="tag">survey</span><span class="tag">NHANES</span></div>
+  </div>
+  <div class="prose">
+    <span class="num">01</span>
+    <h2>Summary</h2>
+    <p>Using NHANES 2017–2018 adults, I modeled the number of days people walk or bike for transportation from age, gender, BMI, and sedentary hours. The focus was on two practical problems in health survey data: missing values, and a survey design that makes simple regression misleading.</p>
+  </div>
+  <div class="prose">
+    <span class="num">02</span>
+    <h2>What I did</h2>
+    <ul>
+      <li><strong>Explored missingness</strong> with naniar and VIM plots and missing-data patterns.</li>
+      <li><strong>Compared three imputation strategies:</strong> median, k-nearest neighbours, and multiple imputation with mice (predictive mean matching, 5 imputations), checking convergence and observed vs. imputed distributions.</li>
+      <li><strong>Fit count models:</strong> Poisson regression, an overdispersion check, and negative binomial regression.</li>
+      <li><strong>Accounted for the survey design:</strong> NHANES weights, strata and PSUs with svyglm, using Poisson and quasi-Poisson families.</li>
+    </ul>
+    <pre class="code"><code>nhanes_design &lt;- svydesign(
+  ids = ~SDMVPSU, strata = ~SDMVSTRA,
+  weights = ~WTMEC2YR, data = nhanes_clean, nest = TRUE
+)
+svy_model &lt;- svyglm(walk_days ~ age + gender + bmi + sedentary_hr,
+                    design = nhanes_design, family = quasipoisson())
+summary(svy_model)</code></pre>
+  </div>
+  <div class="prose">
+    <span class="num">03</span>
+    <h2>Missing data</h2>
+    <p>Missingness was low: 1.8% for BMI, 0.8% for sedentary time, and under 0.1% for walking days, across 5,533 adults. I kept the multiple-imputation dataset and checked that imputed values followed the observed distributions.</p>
+    <figure><img src="../assets/img/w12-missingness.jpg" alt="Dot plot of percent missing by variable, highest for BMI" loading="lazy"><figcaption>Percent missing by variable.</figcaption></figure>
+    <figure><img src="../assets/img/w12-imputed-density.jpg" alt="Density plots comparing observed and imputed values for walking days, sedentary time and BMI" loading="lazy"><figcaption>Observed (blue) vs. imputed (red) distributions from mice.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <span class="num">04</span>
+    <h2>Results</h2>
+    <ul class="findings"><li><strong>The data were overdispersed</strong> (dispersion 4.75), so a plain Poisson model understates uncertainty. Negative binomial and quasi-Poisson models fit better (AIC 13,336 vs. 24,906 for Poisson).</li><li><strong>All four predictors were linked to fewer walking days</strong> in the survey-weighted model (all p &lt; .01): about 1.3% fewer per year of age, 24% fewer for women, 2.8% fewer per BMI unit, and 3.6% fewer per extra hour of sitting.</li><li><strong>Survey weights changed the estimates</strong>, most for sedentary time (5.0% fewer per hour unweighted vs. 3.6% weighted), which is why NHANES analyses need the design.</li><li><strong>Prediction was weak:</strong> predicted values cluster in a narrow range, so these four factors explain only a small part of who walks for transport.</li></ul>
+    <figure><img src="../assets/img/w12-survey-fit.jpg" alt="Scatter plot of observed vs. predicted active days from the survey-weighted model" loading="lazy"><figcaption>Observed vs. predicted walking days, survey-weighted model.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <span class="num">05</span>
+    <h2>Files and code</h2>
+    <div class="links"><a href="../assets/files/week12_missing_data_count_models.html"><span>Knitted report with all output (HTML)</span><span class="kind">HTML</span></a><a href="../assets/files/week12_missing_data_count_models.Rmd"><span>R Markdown file (.Rmd)</span><span class="kind">R</span></a></div>
+  </div>
+</main>
+<div class="wrap">
+  <footer style="border-top: 1px solid var(--line); padding-top: 28px">
+    <span>© 2026 Son Vu Le</span>
+    <a href="../index.html">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>

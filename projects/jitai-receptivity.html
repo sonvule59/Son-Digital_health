@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does responding to a prompt mean it worked? · Son Vu Le</title>
+<meta name="description" content="Re-analysis of the HeartSteps V1 micro-randomized trial comparing engagement with activity prompts and their causal effect on steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Son Vu Le</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#about">About</a>
+      <a class="pill" href="../assets/cv.pdf">CV</a>
+    </nav>
+  </header>
+</div>
+<main class="wrap narrow">
+  <div class="project-hero">
+    <a class="back" href="../index.html#work">← All projects</a>
+    <p class="label accent" style="margin-top: 28px">DH 5160 · Course project · Final report</p>
+    <h1>Does responding to a prompt mean it worked?</h1>
+    <p class="lede">Activity apps time their prompts for moments when people are likely to respond. I tested whether those are also the moments when a prompt actually increases activity.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Causal inference</span><span class="tag">Machine learning</span><span class="tag">mHealth</span><span class="tag">JITAI</span></div>
+  </div>
+  <div class="prose">
+    <span class="num">01</span>
+    <h2>Summary</h2>
+    <p>Just-in-time adaptive interventions (JITAIs) try to send health prompts when a person is receptive, and receptivity is usually measured as engagement: whether the person responds. But responding to a prompt is not the same as being moved by it. I re-analysed HeartSteps V1, a public micro-randomized trial in which an app randomly decided, up to five times a day, whether to send an activity suggestion, and asked whether the contexts that predict engagement also predict the suggestion's causal effect on steps.</p>
+    <div class="facts"><div class="fact"><div class="k">Participants</div><div class="v">37</div></div><div class="fact"><div class="k">Decision points</div><div class="v">6,061</div></div><div class="fact"><div class="k">Rated suggestions</div><div class="v">2,780</div></div><div class="fact"><div class="k">Outcome</div><div class="v">Steps in next 30 min</div></div></div>
+  </div>
+  <div class="prose">
+    <span class="num">02</span>
+    <h2>What I did</h2>
+    <ul>
+      <li>Reproduced the published average effect to validate my code: +14.0% steps in the next 30 minutes (p = .060; published 14%, p = .06).</li>
+      <li>Tested nine context factors two ways: as predictors of engagement (logistic models plus three machine-learning classifiers), and as moderators of the effect on steps using weighted and centered least squares (WCLS), with Holm correction.</li>
+      <li>Ran a direct test: do suggestions work better when engagement is predicted to be high?</li>
+      <li>Checked the pipeline with a negative control, a 1,000-replicate simulation, and seven sensitivity analyses.</li>
+    </ul>
+  </div>
+  <div class="prose">
+    <span class="num">03</span>
+    <h2>Findings</h2>
+    <ul class="findings"><li><strong>Time of day predicted engagement</strong> (Holm p = .031): 57% in the first slot of the day vs. 70–76% in the others.</li><li><strong>No context factor changed the effect on steps</strong> (all Holm p ≥ .61).</li><li><strong>High predicted engagement did not mean a bigger effect</strong>: +2.8% per SD with the improved model (p = .75).</li><li><strong>Power was low</strong> (about 22% for a moderate effect), so the results rule out large links, not moderate ones.</li></ul>
+    <figure><img src="../assets/img/report-engagement-by-slot.jpg" alt="Bar chart of engagement rate by daily decision slot" loading="lazy"><figcaption>Share of sent suggestions that were engaged with, by time-of-day slot.</figcaption></figure>
+    <figure><img src="../assets/img/report-moderation.jpg" alt="Forest plot of how each context factor changes the effect of a suggestion on steps" loading="lazy"><figcaption>How each context factor changes the suggestion's effect on steps, with 95% intervals and Holm-adjusted p-values.</figcaption></figure>
+    <figure><img src="../assets/img/report-engagement-vs-effect.jpg" alt="Scatter plot comparing each factor&#x27;s link to engagement with its link to the effect on steps" loading="lazy"><figcaption>For each context factor: association with engagement (vertical) against change in the effect on steps (horizontal).</figcaption></figure>
+  </div>
+  <div class="prose">
+    <span class="num">04</span>
+    <h2>Why it matters</h2>
+    <p>The moments when people respond to a prompt were not shown to be the moments when the prompt changed their behavior. Apps that time prompts by engagement may not be timing them for activity, so receptivity models should be judged on behavioral outcomes, not only on responses.</p>
+  </div>
+  <div class="prose">
+    <span class="num">05</span>
+    <h2>Files and code</h2>
+    <div class="links"><a href="../assets/files/FinalProject_JITAI_HeartSteps_SonVu.pdf"><span>Final report (PDF)</span><span class="kind">PDF</span></a><a href="https://colab.research.google.com/drive/1dA957_hovF-iNwd1kFW0N-E9bsmwNqMC"><span>Analysis notebook in Google Colab</span><span class="kind">Colab</span></a><a href="https://github.com/klasnja/HeartStepsV1"><span>HeartSteps V1 public data</span><span class="kind">GitHub</span></a></div>
+  </div>
+</main>
+<div class="wrap">
+  <footer style="border-top: 1px solid var(--line); padding-top: 28px">
+    <span>© 2026 Son Vu Le</span>
+    <a href="../index.html">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>

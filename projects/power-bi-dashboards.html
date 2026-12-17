@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive dashboards and AI visuals in Power BI · Son Vu Le</title>
+<meta name="description" content="Power BI primer: drill-down and drill-through, slicers, Q&amp;A, key influencers, decomposition tree and anomaly detection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Son Vu Le</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#about">About</a>
+      <a class="pill" href="../assets/cv.pdf">CV</a>
+    </nav>
+  </header>
+</div>
+<main class="wrap narrow">
+  <div class="project-hero">
+    <a class="back" href="../index.html#work">← All projects</a>
+    <p class="label accent" style="margin-top: 28px">DH 5160 · Dashboards · Week 14 primer activity</p>
+    <h1>Interactive dashboards and AI visuals in Power BI</h1>
+    <p class="lede">Working through two Power BI sample reports to learn drill-down, drill-through, natural-language charts, and the built-in AI visuals.</p>
+    <div class="tags"><span class="tag">Power BI</span><span class="tag">Dashboards</span><span class="tag">Data visualization</span></div>
+  </div>
+  <div class="prose">
+    <span class="num">01</span>
+    <h2>Summary</h2>
+    <p>Two Microsoft sample reports: a software company's sales pipeline (Revenue Opportunities) and Contoso sales data (Artificial Intelligence sample). The goal was to learn how a dashboard moves from a summary to the details behind it, and what Power BI's AI features can explain automatically.</p>
+  </div>
+  <div class="prose">
+    <span class="num">02</span>
+    <h2>Navigating a dashboard</h2>
+    <ul>
+      <li><strong>Drill down:</strong> clicked East in a treemap to break it into states, with every other visual filtering to match.</li>
+      <li><strong>Slicers:</strong> picking one product code dropped the cards from $1.97bn and 444 opportunities to $46.33M and 8.</li>
+      <li><strong>Drill through:</strong> jumped from New York on the map to a detail page for that selection.</li>
+      <li><strong>Q&amp;A:</strong> typed "what is the opportunity count by state" for a bar chart, then "as a map".</li>
+    </ul>
+    <figure><img src="../assets/img/w14-revenue-overview.jpg" alt="Power BI Revenue Opportunities overview filtered to one product" loading="lazy"><figcaption>Opportunity overview after drilling into East and picking a product code.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <span class="num">03</span>
+    <h2>AI visuals</h2>
+    <ul>
+      <li><strong>Key influencers:</strong> found that a deal was 2.76x more likely to be won under one condition, and updated when filtered to Furniture.</li>
+      <li><strong>Decomposition tree:</strong> let Power BI choose the best split (territory), then followed it to the top sales owner.</li>
+      <li><strong>Anomaly detection:</strong> listed likely causes of an unusual change, ranked by strength.</li>
+    </ul>
+    <figure><img src="../assets/img/w14-key-influencers.jpg" alt="Power BI key influencers visual" loading="lazy"><figcaption>Key influencers, filtered to Furniture.</figcaption></figure>
+    <figure><img src="../assets/img/w14-anomaly.jpg" alt="Power BI anomaly detection page with possible causes listed" loading="lazy"><figcaption>Anomaly detection over the last 90 days, with possible explanations.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <span class="num">04</span>
+    <h2>Files</h2>
+    <div class="links"><a href="../assets/files/week14_power_bi_primer.pdf"><span>Primer write-up with all screenshots (PDF)</span><span class="kind">PDF</span></a></div>
+  </div>
+</main>
+<div class="wrap">
+  <footer style="border-top: 1px solid var(--line); padding-top: 28px">
+    <span>© 2026 Son Vu Le</span>
+    <a href="../index.html">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>

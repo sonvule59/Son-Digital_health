@@ -1,0 +1,193 @@
+---
+title: "Week12_Primer"
+output: html_document
+date: "2026-11-16"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# Install required packages (run once)
+#install.packages(c("naniar", "VIM", "mice", "survey"))
+
+# Load libraries
+library(tidyverse)
+library(haven)      # For reading .xpt files
+library(naniar)     # For missing data visualization
+library(VIM)        # For kNN imputation
+library(mice)       # For multiple imputation
+library(survey)     # For modeling NHANES data
+library(MASS)       # For Negative Binomial regression
+
+# Download NHANES .xpt files
+download.file("https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt", "DEMO_J.xpt", mode = "wb")
+download.file("https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/PAQ_J.xpt", "PAQ_J.xpt", mode = "wb")
+download.file("https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt", "BMX_J.xpt", mode = "wb")
+download.file("https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DIQ_J.xpt", "DIQ_J.xpt", mode = "wb")
+
+# Read data
+demo <- read_xpt("DEMO_J.xpt")
+paq <- read_xpt("PAQ_J.xpt")
+bmx <- read_xpt("BMX_J.xpt")
+diq <- read_xpt("DIQ_J.xpt")
+
+# Merge datasets by respondent ID (SEQN)
+nhanes <- demo %>%
+  inner_join(paq, by = "SEQN") %>%
+  inner_join(bmx, by = "SEQN") %>%
+  inner_join(diq, by = "SEQN")
+
+# Select and rename relevant variables, including design variables
+nhanes_subset <- nhanes %>%
+  dplyr::select(SEQN, SDMVPSU, SDMVSTRA, WTMEC2YR, RIDAGEYR, RIAGENDR, PAQ635, PAQ640, PAD680, BMXBMI) %>%
+  rename(
+    age = RIDAGEYR,
+    gender = RIAGENDR,
+    walk_any = PAQ635,
+    walk_days = PAQ640,
+    sedentary = PAD680,
+    bmi = BMXBMI
+  )
+
+nhanes_subset <- nhanes_subset %>%
+  filter(age >= 18) %>%
+  mutate(walk_days = ifelse(walk_any == 2, 0, walk_days),
+         walk_days = ifelse(walk_days %in% c(77, 99), NA, walk_days),
+         sedentary = ifelse(sedentary %in% c(7777, 9999), NA, sedentary)) %>%
+  dplyr::select(-walk_any)
+
+# -------------------------------
+# Explore and handle missing data
+# -------------------------------
+
+# Visualize missingness
+vis_miss(nhanes_subset)
+gg_miss_var(nhanes_subset, show_pct = TRUE)
+
+# Check missingness pattern
+md.pattern(nhanes_subset)
+
+# Visualize missing data pattern with VIM
+aggr_plot <- VIM::aggr(nhanes_subset, numbers = FALSE, sortVars = TRUE,
+                       labels = names(nhanes_subset), cex.axis = .7,
+                       gap = 3, ylab = c("Missing data", "Pattern"))
+
+# Quantify missingness
+nhanes_subset %>% summarise(across(everything(), ~sum(is.na(.))))
+
+# Strategy 1: Simple median imputation for BMI
+nhanes_median <- nhanes_subset %>%
+  mutate(bmi = ifelse(is.na(bmi), median(bmi, na.rm = TRUE), bmi))
+
+# Strategy 2: kNN imputation (optional)
+nhanes_knn <- VIM::kNN(nhanes_subset, variable = "bmi", k = 5, imp_var = FALSE)
+
+# Strategy 3: Multiple imputation using mice (optional, best for MAR)
+set.seed(123)  # Ensures reproducibility across runs
+imp <- mice(nhanes_subset, m = 5, method = "pmm", seed = 123)
+nhanes_imputed <- complete(imp, 1)
+
+# After opting for multiple imputation: Check convergence of imputation 
+plot(imp)
+
+# Compare distributions of observed vs imputed values
+stripplot(imp, bmi ~ .imp)
+
+# Density plots for imputed vs observed
+densityplot(imp)
+
+# Choose one cleaned dataset to proceed (e.g., nhanes_imputed) and convert variables for modeling
+nhanes_clean <- nhanes_imputed %>%
+  drop_na(walk_days, age, gender, bmi, sedentary) %>% 
+  mutate(gender = factor(gender, labels = c("Male", "Female")),
+         sedentary_hr = sedentary / 60)   
+
+# -------------------------------
+# Modeling: Poisson Regression
+# -------------------------------
+
+## Custom weighting approach
+
+# Create weights (example: older adults weighted more)
+nhanes_clean <- nhanes_clean %>%
+  mutate(weight = ifelse(age >= 65, 1.5, 1))
+
+# Fit Poisson regression
+poisson_model <- glm(walk_days ~ age + gender + bmi + sedentary_hr,
+                     family = poisson(),
+                     data = nhanes_clean,
+                     weights = weight)
+
+# Model summary and interpretation
+summary(poisson_model)
+exp(coef(poisson_model))  # Incidence rate ratios
+
+# Check for overdispersion
+dispersion <- sum(residuals(poisson_model, type = "pearson")^2) / poisson_model$df.residual
+print(paste("Dispersion:", round(dispersion, 2)))
+
+# Optional: Fit Negative Binomial if overdispersed or underdispersed
+nb_model <- glm.nb(walk_days ~ age + gender + bmi + sedentary_hr, data = nhanes_clean)
+summary(nb_model)
+
+# Predicted vs Observed
+nhanes_clean$predicted <- predict(poisson_model, type = "response")
+ggplot(nhanes_clean, aes(x = walk_days, y = predicted)) +
+  geom_point(alpha = 0.6) +
+  labs(title = "Predicted vs Observed Active Days",
+       x = "Observed Active Days", y = "Predicted Active Days")
+
+# Histogram of Residuals
+nhanes_clean$residuals <- residuals(poisson_model, type = "response")
+ggplot(nhanes_clean, aes(x = residuals)) +
+  geom_histogram(bins = 30, fill = "steelblue", alpha = 0.7) +
+  labs(title = "Histogram of Residuals", x = "Residuals")
+
+# Residuals vs Predicted
+ggplot(nhanes_clean, aes(x = predicted, y = residuals)) +
+  geom_point(alpha = 0.6) +
+  geom_hline(yintercept = 0, color = "red", linetype = "dashed") +
+  labs(title = "Residuals vs Predicted Values",
+       x = "Predicted Active Days", y = "Residuals")
+
+### Survey-weighted approach
+
+# Define survey design using NHANES weights and design variables
+nhanes_design <- svydesign(
+  ids = ~SDMVPSU,
+  strata = ~SDMVSTRA,
+  weights = ~WTMEC2YR,
+  data = nhanes_clean,
+  nest = TRUE
+)
+
+# Fit Poisson regression with survey design
+svy_model <- svyglm(walk_days ~ age + gender + bmi + sedentary_hr, 
+                    design = nhanes_design, 
+                    family = poisson())
+
+summary(svy_model)
+
+# If overdispersed or underdispersed in survey model, use quasi-Poisson
+svy_nb_model <- svyglm(walk_days ~ age + gender + bmi + sedentary_hr,
+                       design = nhanes_design,
+                       family = quasipoisson())
+
+summary(svy_nb_model)
+
+# -------------------------------
+# Final Visualization: Survey-Weighted Model Fit
+# -------------------------------
+
+# Generate predicted values from the survey-weighted model
+nhanes_clean$predicted <- predict(svy_nb_model, type = "response")
+
+# Observed vs Predicted with LOESS smoother
+ggplot(nhanes_clean, aes(x = walk_days, y = predicted)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "loess", se = FALSE, color = "blue") +
+  labs(title = "Observed vs Predicted Active Days (Survey Model)",
+       x = "Observed Active Days", y = "Predicted Active Days")
+```

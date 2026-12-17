@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Son Vu Le · Digital health and AI coaching</title>
+<meta name="description" content="Son Vu Le is a kinesiology PhD student at Iowa State University working on digital health data and AI health coaching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Son Vu Le</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#about">About</a>
+      <a class="pill" href="assets/cv.pdf">CV</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="label accent">Kinesiology PhD · Iowa State University</p>
+        <h1>I build and evaluate AI health coaches.</h1>
+        <p class="lede">A kinesiologist with a computer science background. I work with health data to find out when digital interventions actually change behavior, and I build the tools to measure it.</p>
+        <div class="btns">
+          <a class="btn solid" href="#work">See projects</a>
+          <a class="btn" href="projects/jitai-receptivity.html">Read my course project</a>
+        </div>
+      </div>
+      <div class="photo">[Your photo: save it as /assets/photo.jpg]</div>
+    </section>
+
+    <section class="now" aria-labelledby="now-h">
+      <h2 class="label soft" id="now-h">Skills practiced</h2>
+      <div class="now-grid">
+        <div><p class="name">Python</p><p class="desc">pandas, scikit-learn, and causal models for mobile health data.</p></div>
+        <div><p class="name">R</p><p class="desc">Missing-data imputation and survey-weighted count models.</p></div>
+        <div><p class="name">Dashboards</p><p class="desc">Interactive reports and AI visuals in Power BI.</p></div>
+        <div><p class="name">Study design</p><p class="desc">Micro-randomized trials and just-in-time adaptive interventions.</p></div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="section-head">
+        <h2 class="section-title" id="work-h">Projects</h2>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Course project</h3><p>DH 5160 · Fall 2026</p></div>
+        <div class="cards">
+          <a class="card" href="projects/jitai-receptivity.html">
+            <span class="tag">Final report</span>
+            <span class="card-title">Does responding to a prompt mean it worked?</span>
+            <span class="card-body">In the HeartSteps trial, time of day predicted whether people responded to activity prompts, but no context factor changed whether prompts increased steps.</span>
+            <span class="meta">Python · causal inference · mHealth</span>
+            <span class="more">Read more →</span>
+          </a>
+          <a class="card" href="projects/engagement-model.html">
+            <span class="tag">Modeling milestone</span>
+            <span class="card-title">Predicting who will respond to an activity prompt</span>
+            <span class="card-body">Context alone predicted engagement weakly (AUC 0.53–0.62). Adding each person's response history raised it to 0.71 for new users.</span>
+            <span class="meta">Python · scikit-learn · classification</span>
+            <span class="more">Read more →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Python and R</h3><p>Weekly primer activities</p></div>
+        <div class="cards">
+          <a class="card" href="projects/diabetes-classification.html">
+            <span class="tag">Python · Week 10</span>
+            <span class="card-title">Logistic regression vs. random forest for diabetes</span>
+            <span class="card-body">Two classifiers on NHANES data, and why 93% accuracy can still miss nearly every diabetes case.</span>
+            <span class="meta">pandas · scikit-learn · NHANES</span>
+            <span class="more">Read more →</span>
+          </a>
+          <a class="card" href="projects/a1c-regression.html">
+            <span class="tag">Python · Week 10</span>
+            <span class="card-title">Improving a regression model of A1C</span>
+            <span class="card-body">Building a linear model of hemoglobin A1C step by step, and seeing how engineered features create multicollinearity.</span>
+            <span class="meta">statsmodels · feature engineering · VIF</span>
+            <span class="more">Read more →</span>
+          </a>
+          <a class="card" href="projects/missing-data-walking.html">
+            <span class="tag">R · Week 12</span>
+            <span class="card-title">Missing data and count models for walking days</span>
+            <span class="card-body">Three ways to handle missing NHANES data, then survey-weighted count models: age, BMI, sitting time, and being a woman all predicted fewer walking days.</span>
+            <span class="meta">tidyverse · mice · survey</span>
+            <span class="more">Read more →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Dashboards</h3><p>Interactive reporting</p></div>
+        <div class="cards">
+          <a class="card" href="projects/power-bi-dashboards.html">
+            <span class="tag">Power BI · Week 14</span>
+            <span class="card-title">Interactive dashboards and AI visuals</span>
+            <span class="card-body">Drill-down, drill-through, natural-language charts, key influencers, and anomaly detection in two sample reports.</span>
+            <span class="meta">Power BI · data visualization</span>
+            <span class="more">Read more →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head"><h3>Beyond the course</h3><p>Research</p></div>
+        <div class="cards">
+          <a class="card" href="projects/confident-moves.html">
+            <span class="tag">Research · in development</span>
+            <span class="card-title">Confident Moves: an AI physical activity coach</span>
+            <span class="card-body">A HIPAA-compliant coaching chatbot for adults receiving obesity care, grounded in social cognitive theory and motivational interviewing.</span>
+            <span class="meta">LLMs · Django · React · AWS</span>
+            <span class="more">Read more →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" aria-labelledby="research-h">
+      <h2 class="section-title" id="research-h" style="margin-bottom: 32px">Research</h2>
+      <div class="pubs">
+        <div><p class="ptitle">[PROTOCOL PAPER TITLE]</p><p class="pmeta">Lee S, Le SV, [CO-AUTHORS]. Submitted to JMIR Research Protocols.</p></div>
+        <div><p class="ptitle">[PAPER TITLE]</p><p class="pmeta">[AUTHORS]. [VENUE, YEAR].</p></div>
+      </div>
+      <p style="margin: 28px 0 0; font-size: 15px"><a href="[GOOGLE SCHOLAR URL]">Google Scholar →</a></p>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div class="about-body">
+        <p>I'm a second-year PhD student in Kinesiology at Iowa State University, advised by Dr. Seungmin Lee. Before kinesiology I did a master's in computer science, and I still write a lot of code.</p>
+        <p>My work sits where exercise psychology meets AI and mobile health: when do digital prompts and AI coaches actually help people move more, and how would we know?</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="band" id="contact">
+    <div style="flex: 999 1 420px; min-width: 0">
+      <h2>Working on digital health or AI coaching? Let's talk.</h2>
+      <p>[YOUR EMAIL]</p>
+    </div>
+    <div class="btns">
+      <a class="btn light" href="assets/cv.pdf">Download CV</a>
+      <a class="btn" href="[GITHUB URL]">GitHub</a>
+      <a class="btn" href="[LINKEDIN URL]">LinkedIn</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Son Vu Le</span>
+    <span>Ames, Iowa</span>
+  </footer>
+
+</div>
+</body>
+</html>

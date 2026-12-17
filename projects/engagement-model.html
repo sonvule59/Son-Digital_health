@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting who will respond to an activity prompt · Son Vu Le</title>
+<meta name="description" content="Classification models predicting engagement with HeartSteps activity suggestions, with and without engagement history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Son Vu Le</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#about">About</a>
+      <a class="pill" href="../assets/cv.pdf">CV</a>
+    </nav>
+  </header>
+</div>
+<main class="wrap narrow">
+  <div class="project-hero">
+    <a class="back" href="../index.html#work">← All projects</a>
+    <p class="label accent" style="margin-top: 28px">DH 5160 · Course project · Modeling milestone</p>
+    <h1>Predicting who will respond to an activity prompt</h1>
+    <p class="lede">My final engagement model: context alone barely predicted whether someone would respond to a prompt, but adding each person's recent response history made a clear difference.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Classification</span><span class="tag">mHealth</span></div>
+  </div>
+  <div class="prose">
+    <span class="num">01</span>
+    <h2>Summary</h2>
+    <p>For every activity suggestion sent in HeartSteps V1, I predicted whether the person would engage with it (rate or snooze it) or let it time out. I compared logistic regression, random forest, and gradient boosting, first with nine context factors only, then adding three engagement-history features. Models were tested on people and weeks they had never seen.</p>
+    <div class="facts"><div class="fact"><div class="k">Suggestions</div><div class="v">2,780</div></div><div class="fact"><div class="k">Engaged</div><div class="v">68.7%</div></div><div class="fact"><div class="k">Models</div><div class="v">3 classifiers</div></div><div class="fact"><div class="k">Validation</div><div class="v">Leave-one-person-out</div></div></div>
+  </div>
+  <div class="prose">
+    <span class="num">02</span>
+    <h2>Approach</h2>
+    <ul>
+      <li><strong>Original model:</strong> nine context factors (time of day, location, weather, prior steps, phone use, and others) plus study day.</li>
+      <li><strong>Final model:</strong> the same, plus engagement rate over the last 5 and 10 suggestions and whether the previous one was engaged.</li>
+      <li><strong>Validation:</strong> leave-one-participant-out (a new user) and a temporal split, training on weeks 1–3 and testing on weeks 4–6 (a deployed app predicting the future). AUC intervals from 1,000 bootstrap resamples of participants.</li>
+    </ul>
+    <pre class="code"><code>def add_history(df):
+    df = df.sort_values([&quot;user.index&quot;, &quot;decision.index&quot;]).copy()
+    for _, g in df.groupby(&quot;user.index&quot;):
+        rec = g[&quot;E&quot;].dropna()  # recorded responses only
+        hist = pd.DataFrame({&quot;hist_rate5&quot;: rec.rolling(5, min_periods=1).mean(),
+                             &quot;hist_rate10&quot;: rec.rolling(10, min_periods=1).mean(),
+                             &quot;hist_last&quot;: rec})
+        # history as of the most recent EARLIER response
+        df.loc[g.index, hist.columns] = hist.reindex(g.index).shift(1).ffill()
+    return df.sort_index()</code></pre>
+    <p class="caption">Engagement history is built only from earlier responses, so a prediction never sees its own outcome.</p>
+  </div>
+  <div class="prose">
+    <span class="num">03</span>
+    <h2>Results</h2>
+    <ul class="findings"><li><strong>Context alone was weak:</strong> AUC 0.53–0.62, and no model beat always guessing "engaged" (68.7%).</li><li><strong>Adding history helped every model:</strong> the random forest reached AUC 0.71 for new participants and 0.74 for later weeks, with accuracy 0.723.</li><li><strong>It caught more ignored prompts:</strong> 22% of timed-out suggestions, up from 12%.</li><li><strong>Top predictors:</strong> the engagement rate over the last 10 suggestions, and time since last phone use.</li></ul>
+    <figure><img src="../assets/img/milestone-roc.jpg" alt="ROC curves of original and final engagement models for new participants and later weeks" loading="lazy"><figcaption>ROC curves: original models (dashed, context only) vs. final models (solid, context + history).</figcaption></figure>
+    <figure><img src="../assets/img/milestone-importance.jpg" alt="Bar chart of the ten most important predictors in the final random forest" loading="lazy"><figcaption>Top 10 predictors of the final random forest: drop in AUC when each is shuffled.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <span class="num">04</span>
+    <h2>Files and code</h2>
+    <div class="links"><a href="../assets/files/heartsteps_modeling_milestone.ipynb"><span>Modeling notebook (.ipynb)</span><span class="kind">Notebook</span></a><a href="https://colab.research.google.com/drive/1dA957_hovF-iNwd1kFW0N-E9bsmwNqMC"><span>Analysis notebook in Google Colab</span><span class="kind">Colab</span></a><a href="jitai-receptivity.html"><span>Read the final report</span><span class="kind">Page</span></a></div>
+  </div>
+</main>
+<div class="wrap">
+  <footer style="border-top: 1px solid var(--line); padding-top: 28px">
+    <span>© 2026 Son Vu Le</span>
+    <a href="../index.html">Back to home</a>
+  </footer>
+</div>
+</body>
+</html>
